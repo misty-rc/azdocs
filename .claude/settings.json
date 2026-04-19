@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); echo \"$f\" | grep -qi '\\.md$' && touch \"$USERPROFILE/.claude/md-edited-flag\" 2>/dev/null || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$USERPROFILE/.claude/md-edited-flag\" ] && rm \"$USERPROFILE/.claude/md-edited-flag\" && echo '{\"systemMessage\": \"Markdown を編集しました。対応する Excel (.xlsx) も更新しましたか？\"}' || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

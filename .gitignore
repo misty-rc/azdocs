@@ -1,0 +1,16 @@
+# Personal Claude Code config
+CLAUDE.local.md
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
+*~
+
+# Temp
+*.tmp
